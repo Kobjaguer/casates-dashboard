@@ -1,19 +1,26 @@
-import { Button } from '@/components/ui/button'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { Layout } from '@/components/layout/layout'
+import { Dashboard } from '@/pages/dashboard'
+import { Sales } from '@/pages/sales'
+import { Clients } from '@/pages/clients'
+import { Products } from '@/pages/products'
+import { Orders } from '@/pages/orders'
+import { Configurations } from '@/pages/configurations'
 
 function App() {
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="max-w-2xl mx-auto p-8 text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to React + shadcn/ui</h1>
-        <p className="text-muted-foreground mb-8">
-          A modern React app with TypeScript, Vite, Tailwind CSS, and shadcn/ui components.
-        </p>
-        <div className="flex gap-4 justify-center">
-          <Button>Get Started</Button>
-          <Button variant="outline">Learn More</Button>
-        </div>
-      </div>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Dashboard />} />
+          <Route path="sales" element={<Sales />} />
+          <Route path="clients" element={<Clients />} />
+          <Route path="products" element={<Products />} />
+          <Route path="orders" element={<Orders />} />
+          <Route path="configurations" element={<Configurations />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
 
